@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrovet Miramar | Cuidado Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --verde:#a8e063;
+  --verde2:#56ab2f;
+  --bg:#f6fff2;
+  --oro: #f1c40f;
+  --texto-oscuro: #333;
+  --dark-green-highlight: #1b3a2e;
+}
+
+/* Scroll suave para toda la página */
+html {
+  scroll-behavior: smooth;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{background:var(--bg);overflow-x:hidden;}
+
+/* NAV */
+nav{
+  position:fixed;width:100%;display:flex;justify-content:space-between;padding:15px 30px;background:rgba(255,255,255,0.6);backdrop-filter:blur(10px);z-index:1000;
+}
+nav a{margin:0 10px;text-decoration:none;color:var(--texto-oscuro);font-weight:500;}
+nav a:hover{color:var(--verde2);}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url("https://images.unsplash.com/photo-1558788353-f76d92427f16") center/cover;
+  display:flex;justify-content:center;align-items:center;text-align:center;color:white;
+}
+.hero h1{font-size:3rem;}
+
+/* SECTIONS */
+section{padding:80px 20px;text-align:center;}
+
+/* CAROUSEL SERVICIOS */
+.carousel{
+  display:flex;overflow-x:auto;gap:20px;scroll-snap-type:x mandatory;padding:20px;
+}
+.service-card{
+  min-width:280px;background:white;border-radius:20px;overflow:hidden;box-shadow:0 10px 20px rgba(0,0,0,.1);scroll-snap-align:center;transition:.3s;
+  display: flex;flex-direction: column;
+}
+.service-card:hover{transform:translateY(-10px);}
+.service-card img{width:100%;height:180px;object-fit:cover;}
+.service-card .content{padding:15px; text-align: left;}
+.service-card h3{color:var(--texto-oscuro); font-size: 1.1rem; margin-bottom: 5px;}
+.service-card p{color:#666; font-size: 0.85rem; line-height: 1.3;}
+
+/* STATS */
+.stats-container{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:40px;margin-top:50px;color:white;
+}
+.stat{
+  flex:1 1 200px;min-width:200px;text-align:center;
+}
+.stat svg{width:40px;height:40px;margin-bottom:10px;fill:var(--verde);}
+.stat-number{font-size:2.5rem;color:var(--verde);font-weight:700;}
+.stat-text{margin-top:5px;font-weight:500;}
+
+/* TESTIMONIOS */
+.testimonials-wrapper {
+    max-width: 800px;
+    margin: 50px auto 0;
+    overflow: hidden;
+}
+.testimonials{display:flex; transition:0.5s ease-in-out;}
+.testimonial{min-width:100%; padding: 20px;}
+.testimonial p{font-size:1.2rem;font-style:italic;}
+.testimonial h4{margin-top:10px;color:var(--verde2);}
+.stars { color: var(--oro); margin-bottom: 10px; font-size: 1.2rem; }
+
+/* LOCALIZACIÓN */
+#localizacion {
+  background: white;
+  border-top: 2px solid rgba(168, 224, 99, 0.2);
+}
+#localizacion h2 {
+    color: var(--texto-oscuro);
+    margin-bottom: 10px;
+}
+#localizacion h2 span {
+    color: var(--verde2);
+    font-style: italic;
+}
+#localizacion .loc-desc {
+    color: #555;
+    max-width: 600px;
+    margin: 0 auto 50px;
+    font-size: 1rem;
+}
+.localizacion-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.loc-card {
+    background: var(--bg);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.03);
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    text-align: left;
+}
+.loc-card-icon {
+    width: 24px;
+    height: 24px;
+    fill: var(--verde2);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+.loc-card-content h4 {
+    color: var(--texto-oscuro);
+    margin-bottom: 5px;
+    font-size: 1rem;
+}
+.loc-card-content p {
+    color: #444;
+    font-size: 0.9rem;
+    margin-bottom: 3px;
+    line-height: 1.4;
+}
+.loc-card-content a {
+    color: var(--texto-oscuro);
+    text-decoration: none;
+    font-weight: 500;
+}
+.loc-card-content a:hover {
+    color: var(--verde2);
+}
+.map-placeholder {
+    width: 100%;
+    min-height: 450px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.1);
+}
+.map-placeholder iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* FOOTER */
+.footer{
+    background:linear-gradient(135deg,#1e1e1e,#2e2e2e);
+    color:white;
+    padding:40px 20px;
+    text-align: center;
+}
+.footer-info h3{color:var(--verde);margin-bottom:10px;}
+.footer p { font-size: 0.9rem; color: #aaa; margin: 5px 0; }
+
+@media(max-width:768px){
+    .hero h1{font-size:2rem;}
+    .localizacion-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <b>🐾 Agrovet Miramar</b>
+  <div>
+    <a href="#inicio">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#localizacion">Ubicación</a>
+  </div>
+</nav>
+
+<section id="inicio" class="hero">
+  <h1>Cuidamos a quienes amas 🐶🐱</h1>
+</section>
+
+<section id="servicios">
+  <h2>Nuestros Servicios</h2>
+  <div class="carousel">
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=500&q=80" alt="Embellecimiento">
+      <div class="content">
+        <h3>Embellecimiento</h3>
+        <p>Corte de pelo profesional y baño estético para que tu mascota luzca radiante.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=500&q=80" alt="Vacunación">
+      <div class="content">
+        <h3>Vacunación</h3>
+        <p>Protección vital contra enfermedades comunes con biológicos de alta calidad.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=500&q=80" alt="Tienda de mascotas">
+      <div class="content">
+        <h3>Tienda de Mascotas</h3>
+        <p>Los mejores alimentos, juguetes y accesorios para consentir a tu mejor amigo.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://picale.mx/wp-content/uploads/esterilizacion-en-gatos-1.jpg" alt="Esterilización">
+      <div class="content">
+        <h3>Esterilización</h3>
+        <p>Cirugías responsables y seguras para el bienestar y control de tu mascota.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://www.hospitalveterinariok-lev.com/wp-content/uploads/2017/03/desparasitacion.jpg" alt="Desparasitación">
+      <div class="content">
+        <h3>Desparasitación</h3>
+        <p>Control interno y externo para mantener a tu peludo libre de huéspedes indeseados.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=500&q=80" alt="Guardería">
+      <div class="content">
+        <h3>Guardería</h3>
+        <p>Diversión y socialización supervisada mientras cumples con tus tareas diarias.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=500&q=80" alt="Consulta">
+      <div class="content">
+        <h3>Consulta Médica</h3>
+        <p>Chequeo general y asesoría experta para diagnosticar cualquier malestar.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=500&q=80" alt="Cirugía">
+      <div class="content">
+        <h3>Cirugía Ambulatoria</h3>
+        <p>Procedimientos quirúrgicos menores con rápida recuperación y mínima invasión.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1599443015574-be5fe8a05783?auto=format&fit=crop&w=500&q=80" alt="Salud Oral">
+      <div class="content">
+        <h3>Salud Oral - Profilaxis</h3>
+        <p>Limpieza dental profunda para prevenir el sarro y el mal aliento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stats" style="background:#1b3a2e;padding:80px 20px;text-align:center;">
+  <h2 style="color:white;margin-bottom:50px;">Nuestra experiencia</h2>
+  <div class="stats-container">
+    <div class="stat">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 1h12a2 2 0 012 2v18a2 2 0 01-2 2H6a2 2 0 01-2-2V3a2 2 0 012-2zm0 2v18h12V3H6zm2 4h8v2H8V7zm0 4h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
+      <div class="stat-number" data-target="30">+0</div>
+      <div class="stat-text">Años de experiencia</div>
+    </div>
+    <div class="stat">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      <div class="stat-number" data-target="800">+0</div>
+      <div class="stat-text">Pacientes atendidos</div>
+    </div>
+    <div class="stat">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <div class="stat-number" data-target="98">0</div>
+      <div class="stat-text">Clientes satisfechos</div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonios">
+  <h2>Lo que dicen nuestros clientes</h2>
+  <div class="testimonials-wrapper">
+    <div class="testimonials" id="testimonial-slider">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"Excelente atención, mi perro salió feliz y muy bien peluqueado 🐶"</p>
+        <h4>- Laura M.</h4>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"Muy profesionales, me explicaron todo el proceso de vacunación."</p>
+        <h4>- Carlos R.</h4>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"La mejor veterinaria de Medellín ❤️, tratan a los animales con puro amor."</p>
+        <h4>- Andrea P.</h4>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★☆</div>
+        <p>"Buen servicio de guardería, mi gato estuvo tranquilo y seguro."</p>
+        <h4>- Jorge T.</h4>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"La limpieza dental de mi mascota fue impecable. Muy recomendados."</p>
+        <h4>- Elena G.</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="localizacion">
+  <h2>Visítanos en <span>Medellín</span></h2>
+  <p class="loc-desc">Estamos listos para atenderte en el sector Don Tranquilo con la mejor atención profesional.</p>
+  <div class="localizacion-grid">
+    <div class="info-cards">
+      <div class="loc-card">
+          <svg class="loc-card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          <div class="loc-card-content">
+              <h4>Dirección</h4>
+              <p>Sector Don tranquilo, Cra. 79 #92 - 22</p>
+              <p>Kennedy, Doce de Octubre</p>
+              <p>Medellín, Antioquia</p>
+          </div>
+      </div>
+      <div class="loc-card">
+          <svg class="loc-card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <div class="loc-card-content">
+              <h4>Contacto</h4>
+              <p>Cel: <a href="tel:+573127916673">+57 312 791 6673</a></p>
+              <p>Tel: <a href="tel:+576044888074">(604) 488 8074</a></p>
+              <p>Email: <a href="mailto:vetmiramar@gmail.com">vetmiramar@gmail.com</a></p>
+          </div>
+      </div>
+      <div class="loc-card">
+          <svg class="loc-card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          <div class="loc-card-content">
+              <h4>Horarios de Atención</h4>
+              <p><strong>Lunes a Sábados:</strong><br>9:30 Am a 8:30 Pm</p>
+              <p><strong>Domingos y Festivos:</strong><br>9:30 am a 2:30 pm</p>
+          </div>
+      </div>
+    </div>
+    
+    <div class="map-placeholder">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.8647575231367!2d-75.58619652410332!3d6.281433926343542!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e44293f0b06b723%3A0xc48c14828f4d924d!2sCra.%2079%20%2392-22%2C%20Castilla%2C%20Medell%C3%ADn%2C%20Antioquia!5e0!3m2!1ses!2sco!4v1708500000000!5m2!1ses!2sco" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto" class="footer">
+    <div class="footer-info">
+      <h3>Agrovet Miramar</h3>
+      <p>© 2026 Todos los derechos reservados.</p>
+      <p>Medellín, Antioquia</p>
+    </div>
+</footer>
+
+<script>
+// TESTIMONIOS SLIDER
+let idx = 0;
+const slider = document.getElementById("testimonial-slider");
+const totalTestimonials = document.querySelectorAll(".testimonial").length;
+
+if (totalTestimonials > 1) {
+    setInterval(() => {
+      idx = (idx + 1) % totalTestimonials;
+      slider.style.transform = `translateX(-${idx * 100}%)`;
+    }, 4000);
+}
+
+// STATS COUNTER
+const counters = document.querySelectorAll('.stat-number');
+counters.forEach(counter => {
+  const updateCount = () => {
+    const target = +counter.getAttribute('data-target');
+    const currentText = counter.innerText.replace(/[^\d]/g, '');
+    const count = +currentText;
+    const increment = target / 100;
+
+    if(count < target){
+      const nextValue = Math.ceil(count + increment);
+      if (target === 30 || target === 800) {
+          counter.innerText = "+" + nextValue;
+      } else if (target === 98) {
+          counter.innerText = nextValue + "%";
+      } else {
+          counter.innerText = nextValue;
+      }
+      setTimeout(updateCount, 20);
+    } else {
+      if (target === 30 || target === 800) counter.innerText = "+" + target;
+      else if (target === 98) counter.innerText = target + "%";
+      else counter.innerText = target;
+    }
+  };
+  updateCount();
+});
+</script>
+
+</body>
+</html>
